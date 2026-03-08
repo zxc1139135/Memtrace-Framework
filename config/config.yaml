@@ -1,0 +1,83 @@
+# MemTrace global configuration
+
+models:
+  gpt2-medium:
+    hf_name: "gpt2-medium"
+    num_layers: 24
+    ffn_type: "gpt2"          # used to select the correct hook target
+    hidden_size: 1024
+    intermediate_size: 4096
+
+  pythia-2.8b:
+    hf_name: "EleutherAI/pythia-2.8b"
+    num_layers: 32
+    ffn_type: "neox"
+    hidden_size: 2560
+    intermediate_size: 10240
+
+  llama-7b:
+    hf_name: "meta-llama/Llama-2-7b-hf"
+    num_layers: 32
+    ffn_type: "llama"         # SwiGLU variant
+    hidden_size: 4096
+    intermediate_size: 11008
+
+  opt-6.7b:
+    hf_name: "facebook/opt-6.7b"
+    num_layers: 32
+    ffn_type: "opt"
+    hidden_size: 4096
+    intermediate_size: 16384
+
+datasets:
+  wikimia:
+    member_source: "swj0419/WikiMIA"
+    split_member: "member"
+    split_nonmember: "non_member"
+    max_length: 256
+
+  mimir:
+    member_source: "iamgroot/mimir"
+    split_member: "member"
+    split_nonmember: "non_member"
+    max_length: 256
+
+  the_pile:
+    member_source: "EleutherAI/the_pile_deduplicated"
+    split_member: "train"
+    split_nonmember: "validation"
+    max_length: 256
+
+  bookmia:
+    member_source: "swj0419/BookMIA"
+    split_member: "member"
+    split_nonmember: "non_member"
+    max_length: 256
+
+memtrace:
+  # Stage 1 – Trajectory Acquisition
+  layer_fraction_low: 0.333    # start of intermediate region  (floor(L/3))
+  layer_fraction_high: 0.667   # end of intermediate region    (floor(2L/3))
+
+  # Stage 2 – Memory Parameter Identification
+  top_k: 1000                  # number of memory-bearing neurons to keep
+  lambda1: 0.33                # weight for Temporal Smoothness
+  lambda2: 0.33                # weight for Prediction Consistency
+  lambda3: 0.34                # weight for Pattern Repetitiveness
+  dtw_ref_samples: 50          # reference member samples used for R metric
+
+  # Stage 3 – Feature Fusion & Classifier
+  aux_samples_per_class: 500   # auxiliary labeled samples per class
+  threshold: 0.5               # membership decision threshold
+
+training:
+  batch_size: 4
+  max_length: 256
+  seed: 42
+  device: "cuda"               # "cpu" or "cuda"
+  fp16: false
+
+output:
+  checkpoint_dir: "./checkpoints"
+  results_dir: "./results"
+  log_level: "INFO"
