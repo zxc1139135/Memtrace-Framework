@@ -1,8 +1,3 @@
-"""
-MemTrace: Membership Inference Attacks against Open-Source LLMs
-based on Activation Trajectory Determinism.
-"""
-
 from memtrace import MemTrace
 from config import MemTraceConfig, ExperimentConfig
 from scoring import MembershipScorer

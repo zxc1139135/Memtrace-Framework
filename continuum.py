@@ -1,5 +1,5 @@
 """
-Stage 2: Memory Neuron Localization via Recall-Creation Continuum.
+Stage 2
 """
 
 import logging

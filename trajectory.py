@@ -1,13 +1,5 @@
 """
-Stage 1: Activation Trajectory Acquisition with Content Denoising.
-
-Implements:
-  - Selective layer acquisition (Eq. 2-3)
-  - Content subspace denoising in FFN neuron space
-  - Activation trajectory encoder E_act (Eq. 8-9)
-
-This version records FFN neuron activations *after* the non-linear
-transformation, as required by the paper text and by the user's request.
+Stage 1.
 """
 
 import logging

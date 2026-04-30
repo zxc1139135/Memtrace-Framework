@@ -16,7 +16,7 @@ def analyze_memory_neuron_distribution(
     continuum: RecallCreationContinuum,
     model_dim: Optional[int] = None,
 ) -> Dict[str, float]:
-    """Analyze sparsity and discriminability of selected memory neurons."""
+    """Analyze sparsity and discriminability of selected neurons."""
     if continuum.theta_mem is None or continuum.d_hat is None:
         raise ValueError("Continuum has not been built yet.")
 

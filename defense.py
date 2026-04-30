@@ -1,10 +1,5 @@
 """
 Defense strategies against MemTrace.
-
-After the Stage 1 repair, memory coordinates live in flattened (layer,
-FFN-neuron) space, and those neurons are defined after the FFN non-linearity.
-The defenses below therefore target the first FFN expansion branch so that the
-perturbation acts on the same d_ff coordinates used by MemTrace.
 """
 
 import logging

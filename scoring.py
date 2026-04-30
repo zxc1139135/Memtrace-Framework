@@ -1,5 +1,5 @@
 """
-Stage 3: Membership Inference via Projection Score.
+Stage 3.
 """
 
 import logging

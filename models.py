@@ -1,9 +1,5 @@
 """
 Model loading utilities with architecture-specific post-nonlinear FFN activation extraction.
-
-Stage 1 in the paper requires recording FFN neuron activations *after* the
-non-linear transformation. This module therefore captures activations in FFN
-neuron space (d_ff), not the output-projected residual-space representation.
 """
 
 import logging
@@ -218,12 +214,6 @@ class FFNActivationHookManager:
 
     def project_captured_inputs_to_ffn_space(self) -> Dict[int, torch.Tensor]:
         """Build layer-specific content features from the *actual* FFN inputs.
-
-        Using raw token embeddings for every layer makes the denoising basis drift
-        away from the true per-layer content manifold. Here we reuse the exact
-        hidden states that entered each layer's FFN during the forward pass, then
-        map them through the layer's first FFN transform and non-linearity.
-        This stays in FFN-neuron space while matching the real layer context.
         """
         outputs: Dict[int, torch.Tensor] = {}
         for spec in self.specs:
