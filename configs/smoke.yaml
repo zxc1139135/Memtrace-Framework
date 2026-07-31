@@ -1,0 +1,5 @@
+seed: 7
+attack:
+  max_length: 32
+  beta: 0.90
+  kappa: 0.25

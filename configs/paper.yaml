@@ -1,0 +1,32 @@
+seed: 2026
+attack:
+  max_length: 256
+  beta: 0.90
+  kappa: 0.01
+  recall_count: 1000
+  creation_count: 1000
+  statistics_dtype: float32
+model:
+  id: EleutherAI/pythia-6.9b-deduped
+  revision: step97000
+  dtype: bfloat16
+  device_map: auto
+experiments:
+  main_models:
+    - pythia-70m-deduped
+    - pythia-6.9b-deduped
+    - pythia-12b-deduped
+    - olmo-2-7b
+    - olmo-2-13b
+    - olmo-2-32b
+    - k2-65b
+  scale_analysis_models:
+    - pythia-70m-deduped
+    - pythia-410m-deduped
+    - pythia-1.4b-deduped
+    - pythia-6.9b-deduped
+    - pythia-12b-deduped
+  source_domains: [web_text, wikipedia, code, books]
+  window_tokens: 256
+  max_records_per_class: 2000
+  label_rule: checkpoint_verified

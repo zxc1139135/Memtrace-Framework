@@ -1,0 +1,26 @@
+seed: 2026
+target:
+  model_id: EleutherAI/pythia-6.9b-deduped
+  revision: step97000
+  checkpoint_step: 97000
+  training_stream: artifacts/datasets/pythia_training_stream
+  training_stream_format: pythia_mmap_2049
+  sequences_per_step: 1024
+  source_metadata: null
+creation_pool:
+  generator_model_id: null
+  generator_revision: null
+  temperature: null
+  top_p: null
+  max_new_tokens: null
+attack:
+  window_tokens: 256
+  guard_steps: 1000
+  region_steps: 1000
+  max_records_per_class: 2000
+  near_duplicate_jaccard: null
+  near_duplicate_ngram: 5
+  recall_count: 1000
+  creation_count: 1000
+  beta: 0.90
+  kappa: 0.01

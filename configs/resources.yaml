@@ -1,0 +1,42 @@
+models:
+  pythia_70m_step97000:
+    repo_id: EleutherAI/pythia-70m-deduped
+    revision: step97000
+    notes: Exact checkpoint named by the paper.
+  pythia_410m_step97000:
+    repo_id: EleutherAI/pythia-410m-deduped
+    revision: step97000
+    required: false
+    notes: Used by the scale analysis.
+  pythia_1_4b_step97000:
+    repo_id: EleutherAI/pythia-1.4b-deduped
+    revision: step97000
+    required: false
+    notes: Used by the scale analysis.
+  pythia_6_9b_step97000:
+    repo_id: EleutherAI/pythia-6.9b-deduped
+    revision: step97000
+  pythia_12b_step97000:
+    repo_id: EleutherAI/pythia-12b-deduped
+    revision: step97000
+  olmo2_7b:
+    repo_id: allenai/OLMo-2-1124-7B
+  olmo2_13b:
+    repo_id: allenai/OLMo-2-1124-13B
+  olmo2_32b:
+    repo_id: allenai/OLMo-2-0325-32B
+  k2_65b:
+    repo_id: LLM360/K2
+    trust_remote_code: true
+datasets:
+  pythia_training_stream:
+    repo_id: EleutherAI/pile-deduped-pythia-preshuffled
+    mode: snapshot
+  olmo2_training_mix:
+    repo_id: allenai/olmo-mix-1124
+    mode: snapshot
+    required: false
+  k2_training_data:
+    repo_id: LLM360/K2Datasets
+    mode: snapshot
+    required: false
