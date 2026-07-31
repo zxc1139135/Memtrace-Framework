@@ -16,18 +16,18 @@ Large checkpoints require `accelerate`, sufficient GPU memory, and an experiment
 Review the plan before downloading:
 
 ```bash
-PYTHONPATH=src python scripts/fetch_resources.py \
+python scripts/fetch_resources.py \
   --manifest configs/resources.yaml --output artifacts --dry-run
 ```
 
 Download one checkpoint or corpus:
 
 ```bash
-PYTHONPATH=src python scripts/fetch_resources.py \
+python scripts/fetch_resources.py \
   --manifest configs/resources.yaml --output artifacts \
   --name pythia_6_9b_step97000
 
-PYTHONPATH=src python scripts/fetch_resources.py \
+python scripts/fetch_resources.py \
   --manifest configs/resources.yaml --output artifacts \
   --name pythia_training_stream
 ```
